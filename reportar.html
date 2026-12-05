@@ -3,8 +3,9 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n    <meta name="theme-color" content="#176B57">
     <title>Reportar rescate | Sistema de Rescate Animal</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -56,26 +57,40 @@
                         <input type="date" id="fecha" name="fecha" required>
                     </p>
 
-                    <fieldset>
+                    <!-- Prioridad del rescate con colores -->
+                    <fieldset class="prioridad-rescate">
                         <legend>Prioridad del rescate</legend>
 
-                        <input type="radio" id="alta" name="prioridad"
-                               value="alta" required>
-                        <label for="alta">Alta</label>
+                        <div class="opciones-prioridad">
 
-                        <input type="radio" id="media" name="prioridad"
-                               value="media">
-                        <label for="media">Media</label>
+                            <label class="opcion-prioridad prioridad-alta"
+                                   for="alta">
+                                <input type="radio" id="alta"
+                                       name="prioridad" value="alta" required>
+                                <span>Alta</span>
+                            </label>
 
-                        <input type="radio" id="baja" name="prioridad"
-                               value="baja">
-                        <label for="baja">Baja</label>
+                            <label class="opcion-prioridad prioridad-media"
+                                   for="media">
+                                <input type="radio" id="media"
+                                       name="prioridad" value="media">
+                                <span>Media</span>
+                            </label>
+
+                            <label class="opcion-prioridad prioridad-baja"
+                                   for="baja">
+                                <input type="radio" id="baja"
+                                       name="prioridad" value="baja">
+                                <span>Baja</span>
+                            </label>
+
+                        </div>
                     </fieldset>
 
                     <p>
                         <label for="descripcion">Descripción detallada:</label>
                         <textarea id="descripcion" name="descripcion"
-                                  rows="5" cols="40" required
+                                  rows="5" required
                                   minlength="10" maxlength="1000"></textarea>
                     </p>
                 </fieldset>
@@ -95,10 +110,19 @@
                     </p>
                 </fieldset>
 
-                <p>
-                    <button type="submit">Enviar reporte</button>
-                    <button type="reset">Limpiar formulario</button>
-                </p>
+                <div class="button-group">
+                    <button type="submit" class="btn btn-primary">
+                        Enviar reporte
+                    </button>
+
+                    <button type="reset" class="btn btn-secondary">
+                        Limpiar formulario
+                    </button>
+
+                    <button type="button" class="btn btn-danger">
+                        Botón de peligro
+                    </button>
+                </div>
             </form>
         </section>
     </main>
