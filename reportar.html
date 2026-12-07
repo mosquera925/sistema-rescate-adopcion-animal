@@ -1,42 +1,58 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n    <meta name="theme-color" content="#176B57">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Formulario para reportar animales rescatados.">
+
     <title>Reportar rescate | Sistema de Rescate Animal</title>
+
+    <!-- Hoja de estilos compartida del UI Kit -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header>
-        <h1>Sistema de Control de Rescate y Adopción Animal</h1>
-        <p>Formulario de reporte de rescate</p>
+    <!-- Encabezado principal -->
+    <header class="header">
+        <div class="container">
+            <h1>Sistema de Control de Rescate y Adopción Animal</h1>
+            <p>Formulario de reporte de rescate</p>
+        </div>
     </header>
 
-    <nav aria-label="Navegación principal">
-        <ul>
+    <!-- Navegación principal -->
+    <nav class="navbar" aria-label="Navegación principal">
+        <ul class="container">
             <li><a href="index.html">Inicio</a></li>
             <li><a href="reportar.html" aria-current="page">Reportar rescate</a></li>
             <li><a href="rescates.html">Consultar rescates</a></li>
         </ul>
     </nav>
 
-    <main>
-        <section>
+    <main class="container">
+
+        <!-- Formulario principal -->
+        <section class="section">
             <h2>Formulario de rescate</h2>
+            <p>Complete los datos necesarios para registrar el caso del animal rescatado.</p>
 
             <form action="#" method="get">
-                <fieldset>
+
+                <fieldset class="card">
                     <legend>Información del reporte</legend>
 
-                    <p>
+                    <div class="form-group">
                         <label for="titulo">Título del reporte:</label>
-                        <input type="text" id="titulo" name="titulo"
-                               required maxlength="100">
-                    </p>
+                        <input
+                            type="text"
+                            id="titulo"
+                            name="titulo"
+                            required
+                            maxlength="100"
+                            placeholder="Ej.: Rescate de perro herido">
+                    </div>
 
-                    <p>
+                    <div class="form-group">
                         <label for="especie">Categoría del animal:</label>
                         <select id="especie" name="especie" required>
                             <option value="">Seleccione una categoría</option>
@@ -44,61 +60,79 @@
                             <option value="gato">Gato</option>
                             <option value="fauna-silvestre">Fauna silvestre</option>
                         </select>
-                    </p>
+                    </div>
 
-                    <p>
+                    <div class="form-group">
                         <label for="ubicacion">Ubicación del rescate:</label>
-                        <input type="text" id="ubicacion" name="ubicacion"
-                               required minlength="5" maxlength="200">
-                    </p>
+                        <input
+                            type="text"
+                            id="ubicacion"
+                            name="ubicacion"
+                            required
+                            minlength="5"
+                            maxlength="200"
+                            placeholder="Ingrese la ubicación del rescate">
+                    </div>
 
-                    <p>
+                    <div class="form-group">
                         <label for="fecha">Fecha del reporte:</label>
                         <input type="date" id="fecha" name="fecha" required>
-                    </p>
+                    </div>
 
-                    <!-- Prioridad del rescate con colores -->
+                    <!-- Prioridad del rescate -->
                     <fieldset class="prioridad-rescate">
                         <legend>Prioridad del rescate</legend>
 
                         <div class="opciones-prioridad">
 
-                            <label class="opcion-prioridad prioridad-alta"
-                                   for="alta">
-                                <input type="radio" id="alta"
-                                       name="prioridad" value="alta" required>
+                            <label class="opcion-prioridad prioridad-alta" for="alta">
+                                <input
+                                    type="radio"
+                                    id="alta"
+                                    name="prioridad"
+                                    value="alta"
+                                    required>
                                 <span>Alta</span>
                             </label>
 
-                            <label class="opcion-prioridad prioridad-media"
-                                   for="media">
-                                <input type="radio" id="media"
-                                       name="prioridad" value="media">
+                            <label class="opcion-prioridad prioridad-media" for="media">
+                                <input
+                                    type="radio"
+                                    id="media"
+                                    name="prioridad"
+                                    value="media">
                                 <span>Media</span>
                             </label>
 
-                            <label class="opcion-prioridad prioridad-baja"
-                                   for="baja">
-                                <input type="radio" id="baja"
-                                       name="prioridad" value="baja">
+                            <label class="opcion-prioridad prioridad-baja" for="baja">
+                                <input
+                                    type="radio"
+                                    id="baja"
+                                    name="prioridad"
+                                    value="baja">
                                 <span>Baja</span>
                             </label>
 
                         </div>
                     </fieldset>
 
-                    <p>
+                    <div class="form-group">
                         <label for="descripcion">Descripción detallada:</label>
-                        <textarea id="descripcion" name="descripcion"
-                                  rows="5" required
-                                  minlength="10" maxlength="1000"></textarea>
-                    </p>
+                        <textarea
+                            id="descripcion"
+                            name="descripcion"
+                            rows="5"
+                            required
+                            minlength="10"
+                            maxlength="1000"
+                            placeholder="Describa la situación del animal"></textarea>
+                    </div>
                 </fieldset>
 
-                <fieldset>
+                <fieldset class="card">
                     <legend>Información de quien reporta</legend>
 
-                    <p>
+                    <div class="form-group">
                         <label for="reportante">Tipo de reportante:</label>
                         <select id="reportante" name="reportante" required>
                             <option value="">Seleccione una opción</option>
@@ -107,9 +141,10 @@
                             <option value="veterinario">Veterinario</option>
                             <option value="refugio">Representante de un refugio</option>
                         </select>
-                    </p>
+                    </div>
                 </fieldset>
 
+                <!-- Acciones del formulario -->
                 <div class="button-group">
                     <button type="submit" class="btn btn-primary">
                         Enviar reporte
@@ -118,16 +153,15 @@
                     <button type="reset" class="btn btn-secondary">
                         Limpiar formulario
                     </button>
-
-                    <button type="button" class="btn btn-danger">
-                        Botón de peligro
-                    </button>
                 </div>
+
             </form>
         </section>
+
     </main>
 
-    <footer>
+    <!-- Pie de página -->
+    <footer class="footer">
         <address>Proyecto académico de Desarrollo de Sistemas Informáticos.</address>
         <p>Autor: Hamilton Roger Mosquera Gonzalez.</p>
     </footer>

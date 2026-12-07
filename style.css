@@ -482,3 +482,182 @@ input::placeholder {
     }
 
 }
+
+
+/* =====================================================
+   12. FORMULARIOS Y CAMPOS COMPLETOS
+   ===================================================== */
+
+textarea {
+    width: 100%;
+    max-width: 100%;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    resize: vertical;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 166, 0.15);
+}
+
+fieldset {
+    min-width: 0;
+    margin: 0 0 24px;
+}
+
+fieldset.card {
+    display: block;
+}
+
+legend {
+    padding: 0 8px;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    display: block;
+}
+
+/* =====================================================
+   13. PRIORIDAD DEL RESCATE
+   ===================================================== */
+
+.prioridad-rescate {
+    padding: 16px;
+    margin: 20px 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+}
+
+.opciones-prioridad {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.opcion-prioridad {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.opcion-prioridad input {
+    width: auto;
+    margin: 0;
+}
+
+.prioridad-alta {
+    color: #991b1b;
+    background-color: #fee2e2;
+    border-color: #fecaca;
+}
+
+.prioridad-media {
+    color: #92400e;
+    background-color: #fef3c7;
+    border-color: #fde68a;
+}
+
+.prioridad-baja {
+    color: #166534;
+    background-color: #dcfce7;
+    border-color: #bbf7d0;
+}
+
+/* =====================================================
+   14. TABLA DE RESCATES
+   ===================================================== */
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    margin: 20px 0;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    box-shadow: var(--shadow-card);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--color-surface);
+}
+
+caption {
+    padding: 14px;
+    font-weight: 700;
+    text-align: left;
+    color: var(--color-primary-dark);
+}
+
+th,
+td {
+    padding: 12px 14px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--color-border);
+}
+
+th {
+    color: #ffffff;
+    background-color: var(--color-primary-dark);
+}
+
+tbody tr:nth-child(even) {
+    background-color: var(--color-background);
+}
+
+/* =====================================================
+   15. AJUSTES RESPONSIVOS PARA LAS DOS PÁGINAS
+   ===================================================== */
+
+@media (max-width: 768px) {
+    .opciones-prioridad {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .opcion-prioridad {
+        width: 100%;
+    }
+
+    th,
+    td {
+        padding: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    fieldset.card {
+        padding: 16px;
+    }
+
+    .prioridad-rescate {
+        padding: 12px;
+    }
+
+    .table-responsive table {
+        min-width: 700px;
+    }
+
+    .button-group {
+        width: 100%;
+    }
+}
