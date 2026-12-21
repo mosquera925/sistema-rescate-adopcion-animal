@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -7,12 +8,10 @@
 
     <title>Reportar rescate | Sistema de Rescate Animal</title>
 
-    <!-- Hoja de estilos compartida del UI Kit -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- Encabezado principal -->
     <header class="header">
         <div class="container">
             <h1>Sistema de Control de Rescate y Adopción Animal</h1>
@@ -20,7 +19,6 @@
         </div>
     </header>
 
-    <!-- Navegación principal -->
     <nav class="navbar" aria-label="Navegación principal">
         <ul class="container">
             <li><a href="index.html">Inicio</a></li>
@@ -31,12 +29,11 @@
 
     <main class="container">
 
-        <!-- Formulario principal -->
         <section class="section">
             <h2>Formulario de rescate</h2>
             <p>Complete los datos necesarios para registrar el caso del animal rescatado.</p>
 
-            <form action="#" method="get">
+            <form id="formularioRescate">
 
                 <fieldset class="card">
                     <legend>Información del reporte</legend>
@@ -79,7 +76,6 @@
                         <input type="date" id="fecha" name="fecha" required>
                     </div>
 
-                    <!-- Prioridad del rescate -->
                     <fieldset class="prioridad-rescate">
                         <legend>Prioridad del rescate</legend>
 
@@ -144,9 +140,8 @@
                     </div>
                 </fieldset>
 
-                <!-- Acciones del formulario -->
                 <div class="button-group">
-                    <button type="submit" class="btn btn-primary">
+                    <button type="submit" class="btn btn-primary" id="btnEnviar">
                         Enviar reporte
                     </button>
 
@@ -155,16 +150,67 @@
                     </button>
                 </div>
 
+                <p id="mensajeRespuesta" role="status" aria-live="polite"></p>
+
             </form>
         </section>
 
     </main>
 
-    <!-- Pie de página -->
     <footer class="footer">
         <address>Proyecto académico de Desarrollo de Sistemas Informáticos.</address>
         <p>Autor: Hamilton Roger Mosquera Gonzalez.</p>
     </footer>
+
+    <script>
+        const API_URL = 'http://localhost:3001/api/rescates';
+
+        const formulario = document.getElementById('formularioRescate');
+        const mensaje = document.getElementById('mensajeRespuesta');
+        const botonEnviar = document.getElementById('btnEnviar');
+
+        formulario.addEventListener('submit', async (event) => {
+            event.preventDefault();
+
+            if (!formulario.reportValidity()) {
+                return;
+            }
+
+            const datos = Object.fromEntries(new FormData(formulario).entries());
+
+            botonEnviar.disabled = true;
+            botonEnviar.textContent = 'Enviando...';
+            mensaje.textContent = 'Registrando el rescate...';
+
+            try {
+                const respuesta = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(datos)
+                });
+
+                const resultado = await respuesta.json();
+
+                if (!respuesta.ok) {
+                    throw new Error(
+                        resultado.error || resultado.mensaje || 'No se pudo registrar el rescate.'
+                    );
+                }
+
+                mensaje.textContent = '¡Rescate registrado correctamente!';
+                formulario.reset();
+
+            } catch (error) {
+                console.error('Error al enviar el reporte:', error);
+                mensaje.textContent = 'Error: ' + error.message;
+            } finally {
+                botonEnviar.disabled = false;
+                botonEnviar.textContent = 'Enviar reporte';
+            }
+        });
+    </script>
 
 </body>
 </html>

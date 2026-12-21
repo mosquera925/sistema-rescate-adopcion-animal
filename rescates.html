@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -7,12 +8,10 @@
 
     <title>Consultar rescates | Sistema de Rescate Animal</title>
 
-    <!-- Hoja de estilos compartida del UI Kit -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- Encabezado principal -->
     <header class="header">
         <div class="container">
             <h1>Sistema de Control de Rescate y Adopción Animal</h1>
@@ -20,7 +19,6 @@
         </div>
     </header>
 
-    <!-- Navegación principal -->
     <nav class="navbar" aria-label="Navegación principal">
         <ul class="container">
             <li><a href="index.html">Inicio</a></li>
@@ -31,12 +29,15 @@
 
     <main class="container">
 
-        <!-- Tabla de rescates -->
         <section class="section">
             <h2>Listado de rescates</h2>
 
             <p>
                 En esta sección se muestran los datos de los reportes de rescate.
+            </p>
+
+            <p id="estadoRescates" role="status" aria-live="polite">
+                Cargando reportes...
             </p>
 
             <div class="table-responsive">
@@ -54,14 +55,12 @@
                         </tr>
                     </thead>
 
-                    <tbody>
-                        <!-- Los registros se incorporarán cuando estén disponibles. -->
+                    <tbody id="tablaRescates">
                     </tbody>
                 </table>
             </div>
         </section>
 
-        <!-- Acceso al formulario -->
         <section class="section">
             <article class="card">
                 <h2>¿Necesita registrar un rescate?</h2>
@@ -75,11 +74,92 @@
 
     </main>
 
-    <!-- Pie de página -->
     <footer class="footer">
         <address>Proyecto académico de Desarrollo de Sistemas Informáticos.</address>
         <p>Autor: Hamilton Roger Mosquera Gonzalez.</p>
     </footer>
+
+    <script>
+        const API_URL = 'http://localhost:3001/api/rescates';
+
+        const tabla = document.getElementById('tablaRescates');
+        const estado = document.getElementById('estadoRescates');
+
+        async function cargarRescates() {
+            try {
+                const respuesta = await fetch(API_URL);
+
+                if (!respuesta.ok) {
+                    throw new Error('No se pudieron consultar los rescates.');
+                }
+
+                const rescates = await respuesta.json();
+
+                tabla.replaceChildren();
+
+                if (rescates.length === 0) {
+                    estado.textContent = 'No hay rescates registrados.';
+                    return;
+                }
+
+                rescates.forEach(rescate => {
+                    const fila = document.createElement('tr');
+
+                    const valores = [
+                        rescate.titulo,
+                        obtenerNombreEspecie(rescate.especie),
+                        rescate.ubicacion,
+                        formatearFecha(rescate.fecha),
+                        obtenerNombrePrioridad(rescate.prioridad),
+                        rescate.descripcion
+                    ];
+
+                    valores.forEach(valor => {
+                        const celda = document.createElement('td');
+                        celda.textContent = valor ?? '';
+                        fila.appendChild(celda);
+                    });
+
+                    tabla.appendChild(fila);
+                });
+
+                estado.textContent = `Se encontraron ${rescates.length} rescate(s) registrados.`;
+
+            } catch (error) {
+                console.error('Error al cargar rescates:', error);
+                estado.textContent = 'No fue posible conectar con el servidor. Compruebe que el backend esté activo.';
+            }
+        }
+
+        function obtenerNombreEspecie(especie) {
+            const nombres = {
+                perro: 'Perro',
+                gato: 'Gato',
+                'fauna-silvestre': 'Fauna silvestre'
+            };
+
+            return nombres[especie] || especie;
+        }
+
+        function obtenerNombrePrioridad(prioridad) {
+            const nombres = {
+                alta: 'Alta',
+                media: 'Media',
+                baja: 'Baja'
+            };
+
+            return nombres[prioridad] || prioridad;
+        }
+
+        function formatearFecha(fecha) {
+            if (!fecha) return '';
+
+            const [anio, mes, dia] = fecha.substring(0, 10).split('-');
+            return `${dia}/${mes}/${anio}`;
+        }
+
+        cargarRescates();
+    </script>
 
 </body>
 </html>
