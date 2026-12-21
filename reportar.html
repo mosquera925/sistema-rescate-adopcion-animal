@@ -2,215 +2,166 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Formulario para reportar animales rescatados.">
-
-    <title>Reportar rescate | Sistema de Rescate Animal</title>
-
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Formulario para reportar animales rescatados.">
+  <title>Reportar rescate | Sistema de Rescate Animal</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <header class="header">
+    <div class="container">
+      <h1>Sistema de Control de Rescate y Adopción Animal</h1>
+      <p>Formulario de reporte de rescate</p>
+    </div>
+  </header>
 
-    <header class="header">
-        <div class="container">
-            <h1>Sistema de Control de Rescate y Adopción Animal</h1>
-            <p>Formulario de reporte de rescate</p>
+  <nav class="navbar" aria-label="Navegación principal">
+    <ul class="container">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="reportar.html" aria-current="page">Reportar rescate</a></li>
+      <li><a href="rescates.html">Consultar rescates</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <section class="section">
+      <h2>Formulario de rescate</h2>
+      <p>Complete los datos necesarios para registrar el caso del animal rescatado.</p>
+
+      <form id="formularioRescate">
+        <fieldset class="card">
+          <legend>Información del reporte</legend>
+
+          <div class="form-group">
+            <label for="titulo">Título del reporte *</label>
+            <input type="text" id="titulo" name="titulo" maxlength="100" placeholder="Ej.: Rescate de perro herido" required>
+          </div>
+
+          <div class="form-group">
+            <label for="especie">Categoría del animal *</label>
+            <select id="especie" name="especie" required>
+              <option value="">Seleccione una categoría</option>
+              <option value="perro">Perro</option>
+              <option value="gato">Gato</option>
+              <option value="fauna-silvestre">Fauna silvestre</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="ubicacion">Ubicación del rescate *</label>
+            <input type="text" id="ubicacion" name="ubicacion" minlength="5" maxlength="200" placeholder="Ingrese la ubicación del rescate" required>
+          </div>
+
+          <div class="form-group">
+            <label for="fecha">Fecha del reporte *</label>
+            <input type="date" id="fecha" name="fecha" required>
+          </div>
+
+          <fieldset class="prioridad-rescate">
+            <legend>Prioridad del rescate *</legend>
+
+            <div class="opciones-prioridad">
+              <label class="opcion-prioridad prioridad-alta" for="alta">
+                <input type="radio" id="alta" name="prioridad" value="alta" required>
+                <span>Alta</span>
+              </label>
+
+              <label class="opcion-prioridad prioridad-media" for="media">
+                <input type="radio" id="media" name="prioridad" value="media">
+                <span>Media</span>
+              </label>
+
+              <label class="opcion-prioridad prioridad-baja" for="baja">
+                <input type="radio" id="baja" name="prioridad" value="baja">
+                <span>Baja</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="form-group">
+            <label for="descripcion">Descripción detallada *</label>
+            <textarea id="descripcion" name="descripcion" rows="5" minlength="10" maxlength="1000" placeholder="Describa la situación del animal" required></textarea>
+          </div>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>Información de quien reporta</legend>
+
+          <div class="form-group">
+            <label for="reportante">Tipo de reportante *</label>
+            <select id="reportante" name="reportante" required>
+              <option value="">Seleccione una opción</option>
+              <option value="ciudadano">Persona de la comunidad</option>
+              <option value="voluntario">Voluntario</option>
+              <option value="veterinario">Veterinario</option>
+              <option value="refugio">Representante de un refugio</option>
+            </select>
+          </div>
+        </fieldset>
+
+        <div class="button-group">
+          <button type="submit" class="btn btn-primary" id="btnEnviar">Enviar reporte</button>
+          <button type="reset" class="btn btn-secondary">Limpiar formulario</button>
         </div>
-    </header>
 
-    <nav class="navbar" aria-label="Navegación principal">
-        <ul class="container">
-            <li><a href="index.html">Inicio</a></li>
-            <li><a href="reportar.html" aria-current="page">Reportar rescate</a></li>
-            <li><a href="rescates.html">Consultar rescates</a></li>
-        </ul>
-    </nav>
+        <p id="mensajeRespuesta" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
 
-    <main class="container">
+  <footer class="footer">
+    <address>Proyecto académico de Desarrollo de Sistemas Informáticos.</address>
+    <p>Autor: Hamilton Roger Mosquera Gonzalez.</p>
+  </footer>
 
-        <section class="section">
-            <h2>Formulario de rescate</h2>
-            <p>Complete los datos necesarios para registrar el caso del animal rescatado.</p>
+  <script>
+    const API_URL = 'http://localhost:3000/api/rescates';
 
-            <form id="formularioRescate">
+    const formulario = document.getElementById('formularioRescate');
+    const mensaje = document.getElementById('mensajeRespuesta');
+    const botonEnviar = document.getElementById('btnEnviar');
 
-                <fieldset class="card">
-                    <legend>Información del reporte</legend>
+    formulario.addEventListener('submit', async (event) => {
+      event.preventDefault();
 
-                    <div class="form-group">
-                        <label for="titulo">Título del reporte:</label>
-                        <input
-                            type="text"
-                            id="titulo"
-                            name="titulo"
-                            required
-                            maxlength="100"
-                            placeholder="Ej.: Rescate de perro herido">
-                    </div>
+      if (!formulario.reportValidity()) {
+        return;
+      }
 
-                    <div class="form-group">
-                        <label for="especie">Categoría del animal:</label>
-                        <select id="especie" name="especie" required>
-                            <option value="">Seleccione una categoría</option>
-                            <option value="perro">Perro</option>
-                            <option value="gato">Gato</option>
-                            <option value="fauna-silvestre">Fauna silvestre</option>
-                        </select>
-                    </div>
+      const datos = Object.fromEntries(new FormData(formulario).entries());
 
-                    <div class="form-group">
-                        <label for="ubicacion">Ubicación del rescate:</label>
-                        <input
-                            type="text"
-                            id="ubicacion"
-                            name="ubicacion"
-                            required
-                            minlength="5"
-                            maxlength="200"
-                            placeholder="Ingrese la ubicación del rescate">
-                    </div>
+      botonEnviar.disabled = true;
+      botonEnviar.textContent = 'Enviando...';
+      mensaje.textContent = 'Registrando el rescate...';
 
-                    <div class="form-group">
-                        <label for="fecha">Fecha del reporte:</label>
-                        <input type="date" id="fecha" name="fecha" required>
-                    </div>
-
-                    <fieldset class="prioridad-rescate">
-                        <legend>Prioridad del rescate</legend>
-
-                        <div class="opciones-prioridad">
-
-                            <label class="opcion-prioridad prioridad-alta" for="alta">
-                                <input
-                                    type="radio"
-                                    id="alta"
-                                    name="prioridad"
-                                    value="alta"
-                                    required>
-                                <span>Alta</span>
-                            </label>
-
-                            <label class="opcion-prioridad prioridad-media" for="media">
-                                <input
-                                    type="radio"
-                                    id="media"
-                                    name="prioridad"
-                                    value="media">
-                                <span>Media</span>
-                            </label>
-
-                            <label class="opcion-prioridad prioridad-baja" for="baja">
-                                <input
-                                    type="radio"
-                                    id="baja"
-                                    name="prioridad"
-                                    value="baja">
-                                <span>Baja</span>
-                            </label>
-
-                        </div>
-                    </fieldset>
-
-                    <div class="form-group">
-                        <label for="descripcion">Descripción detallada:</label>
-                        <textarea
-                            id="descripcion"
-                            name="descripcion"
-                            rows="5"
-                            required
-                            minlength="10"
-                            maxlength="1000"
-                            placeholder="Describa la situación del animal"></textarea>
-                    </div>
-                </fieldset>
-
-                <fieldset class="card">
-                    <legend>Información de quien reporta</legend>
-
-                    <div class="form-group">
-                        <label for="reportante">Tipo de reportante:</label>
-                        <select id="reportante" name="reportante" required>
-                            <option value="">Seleccione una opción</option>
-                            <option value="ciudadano">Persona de la comunidad</option>
-                            <option value="voluntario">Voluntario</option>
-                            <option value="veterinario">Veterinario</option>
-                            <option value="refugio">Representante de un refugio</option>
-                        </select>
-                    </div>
-                </fieldset>
-
-                <div class="button-group">
-                    <button type="submit" class="btn btn-primary" id="btnEnviar">
-                        Enviar reporte
-                    </button>
-
-                    <button type="reset" class="btn btn-secondary">
-                        Limpiar formulario
-                    </button>
-                </div>
-
-                <p id="mensajeRespuesta" role="status" aria-live="polite"></p>
-
-            </form>
-        </section>
-
-    </main>
-
-    <footer class="footer">
-        <address>Proyecto académico de Desarrollo de Sistemas Informáticos.</address>
-        <p>Autor: Hamilton Roger Mosquera Gonzalez.</p>
-    </footer>
-
-    <script>
-        const API_URL = 'http://localhost:3001/api/rescates';
-
-        const formulario = document.getElementById('formularioRescate');
-        const mensaje = document.getElementById('mensajeRespuesta');
-        const botonEnviar = document.getElementById('btnEnviar');
-
-        formulario.addEventListener('submit', async (event) => {
-            event.preventDefault();
-
-            if (!formulario.reportValidity()) {
-                return;
-            }
-
-            const datos = Object.fromEntries(new FormData(formulario).entries());
-
-            botonEnviar.disabled = true;
-            botonEnviar.textContent = 'Enviando...';
-            mensaje.textContent = 'Registrando el rescate...';
-
-            try {
-                const respuesta = await fetch(API_URL, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify(datos)
-                });
-
-                const resultado = await respuesta.json();
-
-                if (!respuesta.ok) {
-                    throw new Error(
-                        resultado.error || resultado.mensaje || 'No se pudo registrar el rescate.'
-                    );
-                }
-
-                mensaje.textContent = '¡Rescate registrado correctamente!';
-                formulario.reset();
-
-            } catch (error) {
-                console.error('Error al enviar el reporte:', error);
-                mensaje.textContent = 'Error: ' + error.message;
-            } finally {
-                botonEnviar.disabled = false;
-                botonEnviar.textContent = 'Enviar reporte';
-            }
+      try {
+        const respuesta = await fetch(API_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(datos)
         });
-    </script>
 
+        const resultado = await respuesta.json();
+
+        if (!respuesta.ok) {
+          throw new Error(resultado.error || resultado.mensaje || 'No se pudo registrar el rescate.');
+        }
+
+        mensaje.textContent = '¡Rescate registrado correctamente!';
+        formulario.reset();
+
+      } catch (error) {
+        console.error('Error al enviar el reporte:', error);
+        mensaje.textContent = 'Error: ' + error.message;
+
+      } finally {
+        botonEnviar.disabled = false;
+        botonEnviar.textContent = 'Enviar reporte';
+      }
+    });
+  </script>
 </body>
 </html>

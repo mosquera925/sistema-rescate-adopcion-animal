@@ -1,208 +1,72 @@
+
+<!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="description" content="Sistema de control de rescate y adopción animal.">
-
-    <title>Inicio | Sistema de Rescate Animal</title>
-
-    <!-- Hoja de estilos principal -->
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sistema de control de rescate y adopción animal.">
+  <title>Inicio | Sistema de Rescate Animal</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+  <header class="header">
+    <div class="container">
+      <h1>Sistema de Control de Rescate y Adopción Animal</h1>
+      <p>Registro, seguimiento y protección de animales rescatados</p>
+    </div>
+  </header>
 
-    <!-- Encabezado principal -->
-    <header class="header">
-        <div class="container">
-            <h1>Sistema de Control de Rescate y Adopción Animal</h1>
-            <p>Registro, seguimiento y protección de animales rescatados</p>
-        </div>
-    </header>
+  <nav class="navbar" aria-label="Navegación principal">
+    <ul class="container">
+      <li><a href="index.html" aria-current="page">Inicio</a></li>
+      <li><a href="reportar.html">Reportar rescate</a></li>
+      <li><a href="rescates.html">Consultar rescates</a></li>
+    </ul>
+  </nav>
 
-    <!-- Navegación principal -->
-    <nav class="navbar" aria-label="Navegación principal">
-        <ul class="container">
-            <li>
-                <a href="index.html" aria-current="page">Inicio</a>
-            </li>
-            <li>
-                <a href="reportar.html">Reportar rescate</a>
-            </li>
-            <li>
-                <a href="rescates.html">Consultar rescates</a>
-            </li>
-        </ul>
-    </nav>
+  <main class="container">
+    <section class="section">
+      <h2>Bienvenido al Sistema de Rescate Animal</h2>
+      <p>
+        Este sistema tiene como finalidad facilitar el registro, control y seguimiento
+        de animales rescatados, como perros, gatos y fauna silvestre.
+        Permite organizar la información de cada caso, identificar su nivel de prioridad
+        y contribuir a la protección y bienestar de los animales que necesitan ayuda.
+      </p>
+    </section>
 
-    <main class="container">
+    <section class="section">
+      <h2>Funciones principales</h2>
 
-        <!-- Presentación del sistema -->
-        <section class="section">
-            <h2>Panel principal</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Registrar un rescate</h3>
+          <p>
+            Permite registrar los datos del animal rescatado, su ubicación,
+            fecha del reporte, prioridad y descripción de la situación.
+          </p>
+          <a href="reportar.html" class="btn btn-primary">
+            Reportar rescate
+          </a>
+        </article>
 
-            <p>
-                Este sistema permite organizar los reportes de rescate
-                y facilitar el seguimiento de perros, gatos y fauna silvestre.
-                Su finalidad es mejorar el control y la gestión de los casos
-                de animales que necesitan atención.
-            </p>
-        </section>
+        <article class="card">
+          <h3>Consultar rescates</h3>
+          <p>
+            Permite visualizar los reportes registrados y consultar
+            la información y el estado de cada caso de rescate.
+          </p>
+          <a href="rescates.html" class="btn btn-secondary">
+            Consultar rescates
+          </a>
+        </article>
+      </div>
+    </section>
+  </main>
 
-        <!-- Funciones principales -->
-        <section class="section">
-            <h2>Funciones principales</h2>
-
-            <div class="card-grid">
-
-                <article class="card">
-                    <h3>Registrar un rescate</h3>
-
-                    <p>
-                        Permite ingresar la información del animal,
-                        su ubicación y la descripción del caso.
-                    </p>
-
-                    <a href="reportar.html" class="btn btn-primary">
-                        Ir al formulario
-                    </a>
-                </article>
-
-                <article class="card">
-                    <h3>Consultar rescates</h3>
-
-                    <p>
-                        Permite consultar los reportes registrados
-                        y realizar el seguimiento de los rescates.
-                    </p>
-
-                    <a href="rescates.html" class="btn btn-secondary">
-                        Ver listado de rescates
-                    </a>
-                </article>
-
-            </div>
-        </section>
-
-        <!-- Demostración de tarjetas y alertas -->
-        <section class="section">
-            <h2>Componentes visuales: animales rescatados</h2>
-
-            <p>
-                Ejemplos demostrativos de tarjetas y etiquetas
-                para identificar el nivel de urgencia de cada caso.
-            </p>
-
-            <div class="card-grid">
-
-                <article class="card">
-                    <span class="badge badge-high">Urgencia alta</span>
-
-                    <h3>Perro rescatado</h3>
-
-                    <p><strong>Especie:</strong> Canina</p>
-                    <p><strong>Estado:</strong> Requiere atención veterinaria</p>
-
-                    <span class="badge badge-pending">Pendiente de atención</span>
-                </article>
-
-                <article class="card">
-                    <span class="badge badge-medium">Urgencia media</span>
-
-                    <h3>Gato rescatado</h3>
-
-                    <p><strong>Especie:</strong> Felina</p>
-                    <p><strong>Estado:</strong> En evaluación</p>
-
-                    <span class="badge badge-progress">En seguimiento</span>
-                </article>
-
-                <article class="card">
-                    <span class="badge badge-low">Urgencia baja</span>
-
-                    <h3>Animal silvestre</h3>
-
-                    <p><strong>Especie:</strong> Fauna silvestre</p>
-                    <p><strong>Estado:</strong> Estable</p>
-
-                    <span class="badge badge-success">Atendido</span>
-                </article>
-
-            </div>
-        </section>
-
-        <!-- Demostración de formularios -->
-        <section class="section">
-            <h2>Componentes visuales: formularios</h2>
-
-            <article class="card">
-
-                <h3>Ejemplo de campos de formulario</h3>
-
-                <div class="form-group">
-                    <label for="nombre-animal">Nombre del animal</label>
-
-                    <input
-                        type="text"
-                        id="nombre-animal"
-                        name="nombre-animal"
-                        placeholder="Ingrese el nombre del animal"
-                    >
-                </div>
-
-                <div class="form-group">
-                    <label for="especie">Tipo de animal</label>
-
-                    <select id="especie" name="especie">
-                        <option value="">Seleccione una especie</option>
-                        <option value="perro">Perro</option>
-                        <option value="gato">Gato</option>
-                        <option value="silvestre">Fauna silvestre</option>
-                    </select>
-                </div>
-
-                <p class="form-help">
-                    Demostración de estilos de campos de texto
-                    y listas desplegables.
-                </p>
-
-            </article>
-        </section>
-
-        <!-- Demostración de botones -->
-        <section class="section">
-            <h2>Componentes visuales: botones</h2>
-
-            <article class="card">
-                <p>Ejemplos de los diferentes estilos de botones:</p>
-
-                <div class="button-group">
-                    <a href="reportar.html" class="btn btn-primary">
-                        Botón primario
-                    </a>
-
-                    <a href="rescates.html" class="btn btn-secondary">
-                        Botón secundario
-                    </a>
-
-                    <button type="button" class="btn btn-danger">
-                        Botón de peligro
-                    </button>
-                </div>
-            </article>
-        </section>
-
-    </main>
-
-    <!-- Pie de página -->
-    <footer class="footer">
-        <address>
-            Proyecto académico de Desarrollo de Sistemas Informáticos.
-        </address>
-
-        <p>Autor: Hamilton Roger Mosquera Gonzalez.</p>
-    </footer>
-
+  <footer class="footer">
+    <address>Proyecto académico de Desarrollo de Sistemas Informáticos.</address>
+    <p>Autor: Hamilton Roger Mosquera Gonzalez.</p>
+  </footer>
 </body>
 </html>
