@@ -1,0 +1,101 @@
+
+<section class="list-container">
+
+  <div class="page-heading">
+    <div>
+      <h2>Consultar rescates</h2>
+      <p>Consulta los reportes de animales rescatados.</p>
+    </div>
+
+    <a routerLink="/formulario" class="btn btn-primary">
+      + Registrar rescate
+    </a>
+  </div>
+
+  <div class="table-wrapper">
+
+    <table>
+      <thead>
+        <tr>
+          <th>Título</th>
+          <th>Categoría</th>
+          <th>Ubicación</th>
+          <th>Fecha</th>
+          <th>Prioridad</th>
+          <th>Descripción</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        @if (cargando) {
+          <tr>
+            <td colspan="6" class="empty-state">
+              <p>Cargando reportes...</p>
+            </td>
+          </tr>
+        }
+
+        @else if (error) {
+          <tr>
+            <td colspan="6" class="empty-state">
+              <p>{{ error }}</p>
+
+              <button
+                type="button"
+                class="btn btn-primary"
+                (click)="cargarRescates()">
+                Reintentar
+              </button>
+            </td>
+          </tr>
+        }
+
+        @else if (rescates.length === 0) {
+          <tr>
+            <td colspan="6" class="empty-state">
+              <span>🐾</span>
+              <p>Aún no hay reportes para mostrar.</p>
+              <small>Los rescates registrados aparecerán aquí.</small>
+            </td>
+          </tr>
+        }
+
+        @else {
+          @for (rescate of rescates; track rescate._id) {
+            <tr>
+              <td>{{ rescate.titulo }}</td>
+
+              <td>
+                {{ obtenerNombreEspecie(rescate.especie) }}
+              </td>
+
+              <td>{{ rescate.ubicacion }}</td>
+
+              <td>
+                {{ rescate.fecha | date:'dd/MM/yyyy':'UTC' }}
+              </td>
+
+              <td>
+                <span [class]="'prioridad prioridad-' + rescate.prioridad">
+                  {{ obtenerNombrePrioridad(rescate.prioridad) }}
+                </span>
+              </td>
+
+              <td>{{ rescate.descripcion }}</td>
+            </tr>
+          }
+        }
+
+      </tbody>
+    </table>
+
+  </div>
+
+  @if (!cargando && !error && rescates.length > 0) {
+    <p class="result-count">
+      Se encontraron {{ rescates.length }} rescate(s) registrados.
+    </p>
+  }
+
+</section>
