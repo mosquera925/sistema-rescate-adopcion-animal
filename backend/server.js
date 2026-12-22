@@ -34,9 +34,9 @@ const startServer = async () => {
     try {
         await connectDB();
 
-        app.listen(PORT, () => {
-            console.log(`Servidor ejecutándose en http://localhost:${PORT}`);
-            console.log('API de rescates: http://localhost:3000/api/rescates');
+         app.listen(PORT, '0.0.0.0', () => {
+            console.log(`Servidor ejecutándose en el puerto ${PORT}`);
+           console.log(`API de rescates disponible en /api/rescates`);
         });
     } catch (error) {
         console.error('No se pudo iniciar el servidor:', error.message);
